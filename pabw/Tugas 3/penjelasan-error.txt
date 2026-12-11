@@ -1,0 +1,88 @@
+# DOKUMENTASI DETEKSI DAN PERBAIKAN ERROR
+## TUGAS PROYEK PENGEMBANGAN APLIKASI BERBASIS WEB #3
+
+Nama Mahasiswa : Zahra Nurul Aisyah  
+NPM : 2514101013 
+Mata Kuliah : Pengembangan Aplikasi Berbasis Web  
+Semester : 3
+
+---
+
+### 1. ERROR MARKUP (HTML DOCTYPE)
+
+File : `form-daftar.php`  
+Baris : 1  
+Kode Awal : `<DOCTYPE >`  
+Pesan Error : Browser dapat masuk ke Quirks Mode.  
+Jenis Error : HTML Markup Error  
+Penyebab : Deklarasi DOCTYPE tidak ditulis sesuai standar HTML5.  
+Perbaikan : Mengganti deklarasi DOCTYPE dengan format HTML5 yang benar.  
+Kode Baru : `<!DOCTYPE html>`
+
+---
+
+### 2. ERROR SYNTAX (VARIABLE DEFINITION)
+
+File : `proses-pendaftaran-2.php`  
+Baris : 8 (sesuaikan dengan file kamu)  
+Kode Awal : `sekolah = $_POST['sekolah_asal'];`  
+Pesan Error : `Parse error: syntax error, unexpected token "="`  
+Jenis Error : PHP Syntax Error  
+Penyebab : Variabel `sekolah` tidak menggunakan tanda `$` di awal penulisan variabel PHP.  
+Perbaikan : Menambahkan tanda `$` pada variabel sekolah.  
+Kode Baru : `$sekolah = $_POST['sekolah_asal'];`
+
+---
+
+### 3. ERROR SYNTAX (UNMATCHED CURLY BRACE)
+
+File : `proses-pendaftaran-2.php`  
+Baris : 16 (sesuaikan dengan file kamu)  
+Kode Awal : Susunan kurung kurawal `{}` pada percabangan tidak sesuai.  
+Pesan Error : `Parse error: Unmatched '}'`  
+Jenis Error : PHP Syntax Error  
+Penyebab : Kurung kurawal penutup `}` tidak memiliki pasangan yang sesuai sehingga struktur percabangan PHP menjadi tidak valid.  
+Perbaikan : Memperbaiki susunan kurung kurawal pada struktur `if` dan `else`.  
+Kode Baru : Memastikan setiap `{` memiliki pasangan `}` yang sesuai.
+
+---
+
+### 4. ERROR REDIRECT (FILE NOT FOUND)
+
+File : `proses-pendaftaran-2.php`  
+Baris : Sesuaikan dengan kode redirect pada file  
+Kode Awal : `header("Location: index.php?status=sukses");`  
+Pesan Error : Halaman `index.php` tidak ditemukan (404 Not Found).  
+Jenis Error : File/Path Error  
+Penyebab : Program diarahkan ke file `index.php`, sedangkan file tersebut tidak tersedia dalam folder project.  
+Perbaikan : Mengubah tujuan redirect ke file formulir yang tersedia.  
+Kode Baru : `header("Location: form-daftar.php?status=sukses");`
+
+---
+
+### 5. ERROR STATUS PESAN (PESAN BERULANG SAAT REFRESH)
+
+File : `form-daftar.php`  
+Baris : Sesuaikan dengan bagian kode yang menampilkan pesan status  
+Kode Awal : Pesan pendaftaran berhasil terus ditampilkan ketika halaman di-refresh.  
+Pesan Error : Pesan berhasil tidak hilang setelah halaman di-refresh.  
+Jenis Error : Logic Error  
+Penyebab : Parameter `status=sukses` masih tersimpan pada URL sehingga program tetap membaca status tersebut ketika halaman dimuat ulang.  
+Perbaikan : Menghapus parameter status dari URL menggunakan JavaScript `window.history.replaceState()`.  
+Kode Baru :
+
+```javascript
+window.history.replaceState(
+    {},
+    document.title,
+    window.location.pathname
+);
+```
+
+---
+
+### KESIMPULAN
+
+Berdasarkan proses deteksi dan perbaikan error pada aplikasi pendaftaran siswa baru,
+ditemukan beberapa kesalahan pada penulisan HTML, sintaks PHP, struktur percabangan, tujuan redirect, dan pengelolaan status pesan.
+Kesalahan tersebut diperbaiki agar aplikasi dapat berjalan sesuai dengan fungsinya, yaitu menampilkan formulir pendaftaran, memproses data, dan menyimpan data ke dalam database.
